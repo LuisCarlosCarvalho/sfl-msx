@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080, user-scalable=no">
+<title>SFL Player</title>
+<style>html,body{margin:0;height:100%;background:#0B0F1E;overflow:hidden}iframe{border:0;width:100%;height:100%;display:block}</style>
+</head>
+<body>
+<!-- SFL Player 1.0.0-msx.1 para o Media Station X. No MSX/Android o VOLTAR do controle volta o histórico da WebView:
+     aqui o histórico é segurado e cada VOLTAR vira Esc (27), que o app trata como "voltar". -->
+<iframe id="app" allow="autoplay; fullscreen" src="app/index.html"></iframe>
+<script>
+(function () {
+  var frame = document.getElementById("app");
+  var leaving = false, depth = 0;
+  function topUp() { while (depth < 12) { try { history.pushState({ sfl: depth }, ""); depth++; } catch (e) { break; } } }
+  function sendBack() {
+    var w = frame.contentWindow, d = w && w.document;
+    if (!d) return;
+    var ev = new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
+    try { Object.defineProperty(ev, "keyCode", { get: function () { return 27; } }); } catch (e) {}
+    try { Object.defineProperty(ev, "which", { get: function () { return 27; } }); } catch (e) {}
+    (d.activeElement || d.body || d).dispatchEvent(ev);
+  }
+  function leave() { leaving = true; history.go(-(depth + 1)); }
+  topUp();
+  window.addEventListener("popstate", function () { if (leaving) return; depth = Math.max(0, depth - 1); sendBack(); });
+  frame.addEventListener("load", function () {
+    try { frame.contentWindow.close = leave; } catch (e) {}
+    try { frame.contentWindow.document.addEventListener("keydown", function (e) { if (e.isTrusted) topUp(); }, true); } catch (e) {}
+    frame.focus();
+  });
+  window.addEventListener("focus", function () { frame.focus(); });
+  document.addEventListener("keydown", function () { topUp(); frame.focus(); });
+})();
+</script>
+</body>
+</html>

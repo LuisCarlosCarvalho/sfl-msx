@@ -1,0 +1,16 @@
+{
+  "name": "SFL Player",
+  "version": "1.0.0-msx.1",
+  "logo": "http://msx.nestfiti.sbs/assets/sfl_logo.png",
+  "logoSize": "large",
+  "style": "flat",
+  "background": "http://msx.nestfiti.sbs/assets/bg_home.webp",
+  "action": "link:http://msx.nestfiti.sbs/index.html",
+  "menu": [
+    {
+      "icon": "tv",
+      "label": "SFL Player",
+      "data": "http://msx.nestfiti.sbs/abrir.json"
+    }
+  ]
+}
