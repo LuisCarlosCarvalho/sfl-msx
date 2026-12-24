@@ -1,0 +1,6 @@
+{
+  "name": "SFL Player",
+  "version": "1.0.0-msx.1",
+  "parameter": "menu:http://msx.nestfiti.sbs/msx/menu.json",
+  "welcome": "none"
+}

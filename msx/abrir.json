@@ -1,0 +1,18 @@
+{
+  "type": "pages",
+  "headline": "SFL Player",
+  "pages": [
+    {
+      "items": [
+        {
+          "type": "button",
+          "layout": "3,1,6,2",
+          "icon": "play-arrow",
+          "title": "Abrir o SFL Player",
+          "action": "link:http://msx.nestfiti.sbs/msx/index.html",
+          "focus": true
+        }
+      ]
+    }
+  ]
+}
