@@ -5,7 +5,7 @@
   "logoSize": "large",
   "style": "flat",
   "background": "http://msx.nestfiti.sbs/msx/assets/bg_home.webp",
-  "action": "link:http://msx.nestfiti.sbs/msx/index.html",
+  "action": "link:http://msx.nestfiti.sbs/msx/index.html?v=my1uuc51",
   "menu": [
     {
       "icon": "tv",
